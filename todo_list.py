@@ -1,6 +1,6 @@
 import streamlit as st
 from task import Task
-
+from quotes import generate_quote
 
 if "task_list" not in st.session_state:
     st.session_state["task_list"] = []
@@ -32,11 +32,17 @@ with st.sidebar:
 total_tasks = len(task_list)
 completed_tasks = sum(1 for task in task_list if task.is_done)
 metric_display = f"{completed_tasks}/{total_tasks} done"
+
+
+if "quote" not in st.session_state:
+    api_key = st.secrets["quotes_api"]["api_key"]
+    st.session_state.quote = generate_quote(api_key)
+st.info(st.session_state.quote)
 st.metric("Task completion", metric_display, delta=None)
 
 
 st.header("Today's to-dos:", divider="gray")
-st.info(f"task_list: {task_list}")
+#st.info(f"task_list: {task_list}")
 
 for i, task in enumerate(task_list):
     task_col, delete_col = st.columns([0.8, 0.2])
